@@ -18,3 +18,4 @@
   .activity-slide h3 { min-height:36px; display:flex; align-items:center; gap:.4rem; }
   .activity-slide li { flex-direction:column; gap:.15rem; }
 }
+#Pollen-hours li { flex-direction:column; gap:.15rem; text-align:center; } #Pollen-hours small { line-height:1.15; }
