@@ -1,0 +1,9 @@
+.activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; margin-bottom:32px; }
+.activity-grid article { display:flex; align-items:center; gap:16px; padding:20px; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 24%,transparent); border-radius:18px; }
+.activity-grid h3, .activity-grid p { margin:0; }
+.activity-grid strong { display:block; margin:5px 0; }
+.activity-grid p { font-size:.9rem; line-height:1.4; }
+.activity-face { flex:none; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; color:#18241b; font:36px/1 Arial,sans-serif; }
+.activity-face[data-rating="Good"] { background:#83dc92; }
+.activity-face[data-rating="Mixed"] { background:#ffb05c; font-size:18px; }
+.activity-face[data-rating="Poor"] { background:#ff8784; }
