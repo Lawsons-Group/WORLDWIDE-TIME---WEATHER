@@ -7,3 +7,4 @@
 .activity-face[data-rating="Good"] { background:#83dc92; }
 .activity-face[data-rating="Mixed"] { background:#ffb05c; font-size:18px; }
 .activity-face[data-rating="Poor"] { background:#ff8784; }
+section[aria-labelledby="activity-title"] { margin: 1rem 0; padding: clamp(14px, 2vw, 24px); border-radius: 18px; background: #192e38; color: #fff; } section[aria-labelledby="activity-title"] .activity-grid { margin-bottom: 0; } section[aria-labelledby="activity-title"] .section-title span { color: #d1e1e5; }
