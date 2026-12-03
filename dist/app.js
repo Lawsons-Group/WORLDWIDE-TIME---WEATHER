@@ -24,7 +24,7 @@ function showActivity(step) {
   const index = (activeActivity + step + activityNames.length) % activityNames.length;
   document.querySelector(".activity-periods").style.setProperty("--slide-offset", step * 18 + "px");
   activeActivity = index;
-  document.querySelectorAll('.activity-slide').forEach((slide, i) => { slide.hidden = i !== index; });
+  document.querySelectorAll('.activity-slide').forEach((slide, i) => { slide.toggleAttribute("inert", i !== index); });
   $('activity-position').textContent = (index + 1) + ' / ' + activityNames.length;
 }
 for (const id of ['prev-activity','next-activity']) {
