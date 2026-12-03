@@ -20,13 +20,15 @@ function activityRating(h, i, cycling) {
 
 const activityNames = ['Running', 'Cycling', 'Gardening', 'Pollen', 'Laundry', 'Stargazing'];
 let activeActivity = 0;
-function showActivity(index) {
+function showActivity(step) {
+  const index = (activeActivity + step + activityNames.length) % activityNames.length;
+  document.querySelector(".activity-periods").style.setProperty("--slide-offset", step * 18 + "px");
   activeActivity = index;
   document.querySelectorAll('.activity-slide').forEach((slide, i) => { slide.hidden = i !== index; });
   $('activity-position').textContent = (index + 1) + ' / ' + activityNames.length;
 }
 for (const id of ['prev-activity','next-activity']) {
-  $(id).onclick = () => showActivity((activeActivity + (id === "next-activity" ? 1 : -1) + activityNames.length) % activityNames.length);
+  $(id).onclick = () => showActivity(id === "next-activity" ? 1 : -1);
 }
 const pollenTypes = ['alder','birch','grass','mugwort','olive','ragweed'];
 let pollenForecast = null;

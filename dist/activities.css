@@ -2,15 +2,15 @@
 .activity-icon[data-rating="Good"] { background:#81db95; }
 .activity-icon[data-rating="Mixed"] { background:#ffb363; }
 .activity-icon[data-rating="Poor"] { background:#ff9090; }
-.activity-icon[data-rating="Unknown"] { color:white; }
-.activity-periods { margin-bottom:1.5rem; padding:.65rem .9rem; border-radius:12px; background:#21343d; color:#fff; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem; }
+.activity-icon[data-rating="Unknown"] { color:var(--muted); }
+.activity-periods { margin-bottom:1.5rem; padding:.65rem .9rem; border-radius:12px; overflow:hidden; background:#22231d50; border:1px solid #ffffff40; color:var(--ink); backdrop-filter:blur(12px); display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem; }
 .activity-slide:not([hidden]) { grid-area:1/1; display:flex; align-items:center; gap:1rem; }
 .activity-slide h3 { margin:0; white-space:nowrap; }
 .activity-slide ul { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; margin:0; padding:0; }
 .activity-slide li { display:flex; justify-content:center; align-items:center; gap:.45rem; padding:0 .25rem; font-variant-numeric:tabular-nums; font-size:.9rem; }
-.activity-slide li + li { border-left:1px solid #ffffff28; }
+.activity-slide li + li { border-left:1px solid color-mix(in srgb,currentColor 20%,transparent); }
 .activity-periods nav { grid-area:1/2; display:flex; align-items:center; gap:.4rem; }
-.activity-periods button { width:36px; height:36px; background:transparent; color:inherit; border:1px solid #ffffff55; border-radius:50%; cursor:pointer; }
+.activity-periods button { width:36px; height:36px; background:transparent; color:inherit; border:1px solid color-mix(in srgb,currentColor 35%,transparent); border-radius:50%; cursor:pointer; }
 @media(max-width:720px) {
   .activity-periods { grid-template-columns:1fr; gap:.4rem; }
   .activity-periods nav { grid-area:1/1; justify-self:end; z-index:1; }
@@ -19,3 +19,9 @@
   .activity-slide li { flex-direction:column; gap:.15rem; }
 }
 #Pollen-hours li { flex-direction:column; gap:.15rem; text-align:center; } #Pollen-hours small { line-height:1.15; }
+
+body:is([data-phase=day],[data-phase=dawn]) .activity-periods { background:#fffdf2b8; border-color:#414c3538; }
+@media (prefers-reduced-motion:no-preference) {
+  .activity-periods[style] .activity-slide:not([hidden]) { animation:activity-slide-in 180ms ease-out; }
+}
+@keyframes activity-slide-in { from { transform:translateX(var(--slide-offset)); } to { transform:translateX(0); } }
