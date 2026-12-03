@@ -1,10 +1,11 @@
-.activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; margin-bottom:32px; }
-.activity-grid article { display:flex; align-items:center; gap:16px; padding:20px; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 24%,transparent); border-radius:18px; }
-.activity-grid h3, .activity-grid p { margin:0; }
-.activity-grid strong { display:block; margin:5px 0; }
-.activity-grid p { font-size:.9rem; line-height:1.4; }
-.activity-face { flex:none; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; color:#18241b; font:36px/1 Arial,sans-serif; }
-.activity-face[data-rating="Good"] { background:#83dc92; }
-.activity-face[data-rating="Mixed"] { background:#ffb05c; font-size:18px; }
-.activity-face[data-rating="Poor"] { background:#ff8784; }
-section[aria-labelledby="activity-title"] { margin: 1rem 0; padding: clamp(14px, 2vw, 24px); border-radius: 18px; background: #192e38; color: #fff; } section[aria-labelledby="activity-title"] .activity-grid { margin-bottom: 0; } section[aria-labelledby="activity-title"] .section-title span { color: #d1e1e5; }
+.activity-scroll { overflow-x:auto; margin-bottom:2rem; border-radius:12px; background:#21343d; color:#fff; }
+.activity-table { width:100%; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
+.activity-table th,.activity-table td { padding:.55rem .8rem; text-align:center; white-space:nowrap; }
+.activity-table thead th { font-size:.8rem; font-weight:500; }
+.activity-table th:first-child { position:sticky; left:0; background:#21343d; text-align:left; }
+.activity-table tbody tr>* { border-top:1px solid #ffffff28; }
+.activity-icon { display:inline-grid; place-items:center; width:1.65rem; height:1.65rem; border-radius:50%; color:#17242b; font:1.4rem/1 "Segoe UI Symbol",sans-serif; }
+.activity-icon[data-rating="Good"] { background:#81db95; }
+.activity-icon[data-rating="Mixed"] { background:#ffb363; }
+.activity-icon[data-rating="Poor"] { background:#ff9090; }
+.activity-icon[data-rating="Unknown"] { color:white; }
