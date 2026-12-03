@@ -23,6 +23,6 @@
 
 body:is([data-phase=day],[data-phase=dawn]) .activity-periods { background:#fffdf2b8; border-color:#414c3538; }
 @media (prefers-reduced-motion:no-preference) {
-  .activity-periods[style] .activity-slide:not([inert]) { animation:activity-slide-in 180ms ease-out; }
+  .activity-periods[style] .activity-slide:not([inert]) { animation:activity-slide-in 360ms cubic-bezier(.22,.75,.25,1); }
 }
 @keyframes activity-slide-in { from { transform:translateX(var(--slide-offset)); } to { transform:translateX(0); } }

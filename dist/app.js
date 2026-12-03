@@ -22,7 +22,7 @@ const activityNames = ['Running', 'Cycling', 'Gardening', 'Pollen', 'Laundry', '
 let activeActivity = 0;
 function showActivity(step) {
   const index = (activeActivity + step + activityNames.length) % activityNames.length;
-  document.querySelector(".activity-periods").style.setProperty("--slide-offset", step * 18 + "px");
+  document.querySelector(".activity-periods").style.setProperty("--slide-offset", "clamp(" + (step > 0 ? "48px, 12vw, 140px" : "-140px, -12vw, -48px") + ")");
   activeActivity = index;
   document.querySelectorAll('.activity-slide').forEach((slide, i) => { slide.toggleAttribute("inert", i !== index); });
   $('activity-position').textContent = (index + 1) + ' / ' + activityNames.length;
