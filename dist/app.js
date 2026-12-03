@@ -81,7 +81,8 @@ function renderActivities(h, start) {
       const hour = time(t,{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:twelve});
       if (name === 'Pollen') return '<li><span>'+hour+'</span>'+pollenCell(t)+'</li>';
       const rating=outdoorRating(name,h,i);
-      return '<li><span>'+hour+'</span><span class="activity-icon" data-rating="'+rating+'" role="img" aria-label="'+rating+'" title="'+rating+'">'+faces[rating]+'</span></li>';
+      const label = {Good:'Good', Mixed:'OKAY', Poor:'Bad', Unknown:'Unknown'}[rating];
+      return '<li><span>'+hour+'</span><span class="activity-rating"><span class="activity-icon" data-rating="'+rating+'" aria-hidden="true">'+faces[rating]+'</span>'+label+'</span></li>';
     });
     $(name+'-hours').innerHTML = rows.join('') || '<li>No nighttime hours in forecast</li>';
   });

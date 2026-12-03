@@ -26,3 +26,5 @@ body:is([data-phase=day],[data-phase=dawn]) .activity-periods { background:#fffd
   .activity-periods[style] .activity-slide:not([inert]) { animation:activity-slide-in 360ms cubic-bezier(.22,.75,.25,1); }
 }
 @keyframes activity-slide-in { from { transform:translateX(var(--slide-offset)); } to { transform:translateX(0); } }
+
+.activity-rating { display:inline-flex; align-items:center; gap:.3rem; white-space:nowrap; }
