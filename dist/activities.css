@@ -1,11 +1,13 @@
-.activity-scroll { overflow-x:auto; margin-bottom:2rem; border-radius:12px; background:#21343d; color:#fff; }
+.activity-periods { margin-bottom:2rem; border-radius:12px; background:#21343d; color:#fff; }
 .activity-table { width:100%; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
-.activity-table th,.activity-table td { padding:.55rem .8rem; text-align:center; white-space:nowrap; }
+.activity-table th,.activity-table td { padding:.55rem clamp(.25rem,2vw,.8rem); text-align:center; overflow-wrap:anywhere; }
 .activity-table thead th { font-size:.8rem; font-weight:500; }
-.activity-table th:first-child { position:sticky; left:0; background:#21343d; text-align:left; }
+.activity-table th:first-child { background:#21343d; text-align:left; }
 .activity-table tbody tr>* { border-top:1px solid #ffffff28; }
 .activity-icon { display:inline-grid; place-items:center; width:1.65rem; height:1.65rem; border-radius:50%; color:#17242b; font:1.4rem/1 "Segoe UI Symbol",sans-serif; }
 .activity-icon[data-rating="Good"] { background:#81db95; }
 .activity-icon[data-rating="Mixed"] { background:#ffb363; }
 .activity-icon[data-rating="Poor"] { background:#ff9090; }
 .activity-icon[data-rating="Unknown"] { color:white; }
+
+.activity-table small { display:block; font-weight:400; opacity:.8; }

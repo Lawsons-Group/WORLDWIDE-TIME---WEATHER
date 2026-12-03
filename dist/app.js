@@ -19,18 +19,24 @@ function activityRating(h, i, cycling) {
 }
 
 function renderActivities(h, start) {
-  const hours = h.time.slice(start, start + 24);
-  const headings = hours.map(t => '<th scope="col">' + time(t,{weekday:'short'}) + '<br>' +
-    time(t,{hour:'2-digit',minute:'2-digit',hour12:twelve}) + '</th>').join('');
+  const groups = [];
+  for (let i = start; i < Math.min(start + 24, h.time.length); i++) {
+    const t = h.time[i];
+    const day = time(t, {weekday:'short'});
+    const running = activityRating(h, i, false);
+    const cycling = activityRating(h, i, true);
+    const last = groups[groups.length - 1];
+    if (last && last.day === day && last.end === t && last.running === running && last.cycling === cycling) {
+      last.end = t + 3600;
+    } else {
+      groups.push({day, start:t, end:t + 3600, running, cycling});
+    }
+  }
   const faces = {Good:'&#x263a;&#xfe0e;', Mixed:'&#x1f610;&#xfe0e;', Poor:'&#x2639;&#xfe0e;', Unknown:'&ndash;'};
-  const rows = ['Running','Cycling'].map(activity => {
-    const cells = hours.map((_, i) => {
-      const rating = activityRating(h, start + i, activity === 'Cycling');
-      return '<td><span class="activity-icon" data-rating="'+rating+'" role="img" aria-label="'+rating+'" title="'+rating+'">'+faces[rating]+'</span></td>';
-    }).join('');
-    return '<tr><th scope="row">'+activity+'</th>'+cells+'</tr>';
-  }).join('');
-  $('activities').innerHTML = '<thead><tr><th scope="col">Activity</th>'+headings+'</tr></thead><tbody>'+rows+'</tbody>';
+  const cell = rating => '<td><span class="activity-icon" data-rating="'+rating+'" role="img" aria-label="'+rating+'" title="'+rating+'">'+faces[rating]+'</span></td>';
+  const formatHour = t => time(t,{hour:'2-digit',minute:'2-digit',hour12:twelve});
+  const rows = groups.map(g => '<tr><th scope="row"><small>'+g.day+'</small>'+formatHour(g.start)+' &ndash; '+formatHour(g.end)+'</th>'+cell(g.running)+cell(g.cycling)+'</tr>');
+  $('activities').innerHTML = '<thead><tr><th scope="col">Local time</th><th scope="col">Running</th><th scope="col">Cycling</th></tr></thead><tbody>'+rows.join('')+'</tbody>';
 }
 
 function render(){ $('celsius').classList.toggle('active',unit==='c');$('fahrenheit').classList.toggle('active',unit==='f');$('celsius').setAttribute('aria-pressed',unit==='c');$('fahrenheit').setAttribute('aria-pressed',unit==='f');if(!data)return;const c=data.current,d=data.daily,h=data.hourly,desc=condition(c.weather_code,c.is_day);$('city').textContent=place.name;$('region').textContent=[place.admin1,place.country].filter(Boolean).join(', ');$('temperature').textContent=temp(c.temperature_2m);$('condition').textContent=desc[0];$('weatherIcon').textContent=desc[1];$('feels').textContent=`Feels like ${temp(c.apparent_temperature)} · High ${temp(d.temperature_2m_max[0])} / Low ${temp(d.temperature_2m_min[0])}`;$('wind').textContent=Math.round(c.wind_speed_10m)+' km/h';$('windDirection').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(c.wind_direction_10m/45)%8]+' · wind direction';$('humidity').textContent=c.relative_humidity_2m+'%';let start=h.time.findIndex(t=>t>=Date.now()/1000);if(start<0)start=0;renderActivities(h,start);$('rain').textContent=(h.precipitation_probability[start]??0)+'%';$('sunset').textContent=time(d.sunset[0],{hour:'2-digit',minute:'2-digit'});$('sunrise').textContent='Sunrise '+time(d.sunrise[0],{hour:'2-digit',minute:'2-digit'});document.body.className=(c.is_day?'':'night ')+(c.weather_code>=51?'rainy':c.weather_code<3?'clear':'cloudy');$('hourly').innerHTML=h.time.slice(start,start+24).map((t,i)=>{const j=start+i;return `<button type="button" class="hour" data-hour-index="${j}" aria-expanded="false" aria-controls="hourDetails" aria-label="View forecast for ${time(t,{weekday:'short',hour:'2-digit',minute:'2-digit'})}: ${condition(h.weather_code[j],h.is_day[j])[0]}"><span>${time(t,{hour:'2-digit',minute:'2-digit'})}</span><b aria-label="${condition(h.weather_code[j],h.is_day[j])[0]}">${condition(h.weather_code[j],h.is_day[j])[1]}</b><strong>${temp(h.temperature_2m[j])}</strong><small>☂ ${h.precipitation_probability[j]??0}%</small></button>`}).join('');window.HourDetails.setForecast(h,zone,unit,place.name);$('daily').innerHTML=d.time.map((t,i)=>`<article class="day"><span>${i===0?'Today':time(t,{weekday:'short'})}</span><b aria-label="${condition(d.weather_code[i])[0]}">${condition(d.weather_code[i])[1]}</b><strong>${temp(d.temperature_2m_max[i])}</strong><em>${temp(d.temperature_2m_min[i])}</em><small>☂ ${d.precipitation_probability_max[i]??0}%</small></article>`).join('');$('updated').textContent='Weather as of '+time(c.time,{hour:'2-digit',minute:'2-digit'})+' · auto-refresh 5 min';clock()}
